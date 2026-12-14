@@ -1,0 +1,19 @@
+import { type } from '@ngrx/signals';
+import { eventGroup } from '@ngrx/signals/events';
+import { User } from './auth-api';
+
+export const authEvents = eventGroup({
+  source: 'Authentication Events',
+  events: {
+    checkAuth: type<void>(),
+  },
+});
+
+export const authEffectEvents = eventGroup({
+  source: 'Authentication Effect Events',
+  events: {
+    loginSucceeded: type<User>(),
+    loginFailed: type<{ errorMessage: string, error: unknown }>(),
+    logoutSucceeded: type<void>(),
+  },
+});

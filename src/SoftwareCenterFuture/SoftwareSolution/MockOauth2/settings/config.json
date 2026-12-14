@@ -1,0 +1,18 @@
+{
+  "loginPagePath": "/app/resources/software/html/login.html",
+  "interactiveLogin": true,
+  "tokenCallbacks": [
+    {
+      "issuerId": "software",
+      "requestMappings": [
+        {
+          "requestParam": "grant_type",
+          "match": "*",
+          "claims": {
+            "aud": "software-api"
+          }
+        }
+      ]
+    }
+  ]
+}

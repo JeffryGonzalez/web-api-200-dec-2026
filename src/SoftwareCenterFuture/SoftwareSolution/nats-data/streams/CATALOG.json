@@ -1,0 +1,13 @@
+{
+  "name": "CATALOG",
+  "description": "What Catalog tells everyone (evt), and its side of removing a vendor (closing). Kept for good.",
+  "subjects": ["catalog.evt.>", "catalog.closing.>"],
+  "retention": "limits",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}

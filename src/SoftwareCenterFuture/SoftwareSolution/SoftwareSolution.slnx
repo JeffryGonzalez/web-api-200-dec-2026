@@ -1,0 +1,35 @@
+<Solution>
+  <Project Path="AppHost/AppHost.csproj" />
+  <Folder Name="/BackendForFrontend/">
+    <Project Path="Bff.Yarp.Tests/Bff.Yarp.Tests.csproj" />
+    <Project Path="Bff.Yarp/Bff.Yarp.csproj" />
+  </Folder>
+  <Folder Name="/Catalog/">
+    <Project Path="Catalog.Tests/Catalog.Tests.csproj" />
+    <Project Path="Catalog/Catalog.csproj" />
+    <Project Path="CatalogMessages/CatalogMessages.csproj" />
+  </Folder>
+  <Folder Name="/HelpDeskBridge/">
+    <Project Path="HelpDeskBridge.Tests/HelpDeskBridge.Tests.csproj" />
+    <Project Path="HelpDeskBridge/HelpDeskBridge.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="CritterWatchConsole/CritterWatchConsole.csproj" />
+    <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/People/">
+    <Project Path="People.Tests/People.Tests.csproj" />
+    <Project Path="People/People.csproj" />
+    <Project Path="PeopleMessages/PeopleMessages.csproj" />
+  </Folder>
+  <Folder Name="/Waiting/">
+    <Project Path="Waiting.Tests/Waiting.Tests.csproj" />
+    <Project Path="Waiting/Waiting.csproj" />
+  </Folder>
+  <Project Path="Walkthrough.Tests/Walkthrough.Tests.csproj" />
+  <Folder Name="/Vendors/">
+    <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />
+    <Project Path="VendorManagement/VendorManagement.csproj" />
+    <Project Path="VendorMessages/VendorMessages.csproj" />
+  </Folder>
+</Solution>

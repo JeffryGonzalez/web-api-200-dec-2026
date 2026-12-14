@@ -1,0 +1,32 @@
+@bff = https://localhost:8000
+
+### Who am I? Sign in first, in a browser: {{bff}}/bff/login (mary or sue can add vendors).
+# Then copy the __Host-SoftwareCenter cookie into a Cookie header below.
+GET {{bff}}/api/user
+
+### Ask for a vendor. Use a new UUID for a new request; send the same one to repeat it.
+POST {{bff}}/api/intents/add-vendor
+Content-Type: application/json
+Idempotency-Key: 0b6e0c3e-6a5c-4c4e-9f6e-2f0d8f1c7a11
+
+{
+  "name": "Hypertheory",
+  "url": "https://hypertheory-labs.dev",
+  "poc": {
+    "name": "Pat Jones",
+    "email": "pat@example.com",
+    "phone": "555-1212"
+  }
+}
+
+### What came of it?
+GET {{bff}}/api/intents/0b6e0c3e-6a5c-4c4e-9f6e-2f0d8f1c7a11
+
+### Everything I've asked for
+GET {{bff}}/api/intents
+
+### Who to talk to at a vendor, from the vendors service. Use an id from the list.
+GET {{bff}}/api/vendors
+
+###
+GET {{bff}}/api/vendors/00000000-0000-0000-0000-000000000000/contact
