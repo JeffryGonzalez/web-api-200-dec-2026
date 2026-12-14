@@ -3158,6 +3158,110 @@
         0.0001,
         0.0001
       ]
+    },
+    {
+      "id": "R6rco-h0GdvJfP0TWVEY-",
+      "type": "freedraw",
+      "x": 832.5899353027344,
+      "y": 1351,
+      "width": 0.0001,
+      "height": 0.0001,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "am",
+      "roundness": null,
+      "seed": 1947060024,
+      "version": 3,
+      "versionNonce": 1568350024,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797282462644,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.0001,
+          0.0001
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "id": "tPH7k_5OUvNfXRq_8eROi",
+      "type": "freedraw",
+      "x": 424.5899353027344,
+      "y": 1883,
+      "width": 4,
+      "height": 6,
+      "angle": 0,
+      "strokeColor": "#2f9e44",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "an",
+      "roundness": null,
+      "seed": 418200392,
+      "version": 8,
+      "versionNonce": 258515256,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797284712889,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          4,
+          -6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        4,
+        -6
+      ]
     }
   ],
   "appState": {
