@@ -9,6 +9,7 @@ builder.AddServiceDefaults(); // ServiceDefaults Extension
 builder.Services.AddSingleton<TimeProvider>(sp => TimeProvider.System);
 builder.Services.AddScoped<ILookupRequestingUsers, HttpContextRequestingUserLookup>();
 builder.Services.AddHttpContextAccessor();
+//builder.Services.AddProblemDetails();
 builder.Services.AddAuthentication().AddJwtBearer(options =>
 {
     // Keep the token's own claim names ("sub", "role"), instead of mapping them to long URIs.
@@ -48,11 +49,16 @@ builder.Services.AddOpenApi(config =>
 // Above this line is host and service configuration - can't do that after you build the app.
 var app = builder.Build();
 app.MapDefaultEndpoints(); // ServiceDefaults - this is mostly health checks.
-app.UseCors();
+
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (app.Environment.EnvironmentName == "Staging")
+{
+
+}
+if (app.Environment.IsDevelopment()) // Look at an environment variable called ASPNETCORE_ENVIRONMENT to equal "Development"
 {
     app.MapOpenApi(); // GET /openapi/v1.json 
+    app.UseCors();
 }
 
 

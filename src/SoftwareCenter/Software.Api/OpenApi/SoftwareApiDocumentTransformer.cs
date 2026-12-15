@@ -7,8 +7,7 @@ public class SoftwareApiDocumentTransformer(IConfiguration configuration) : IOpe
 {
     public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
     {
-        var authority = configuration["Authentication:Schemes:Bearer:Authority"] ?? "http://localhost:9069/software";
-
+        var authority = configuration["Authentication:Schemes:Bearer:Authority"];
         document.Info.Title = "Software Api";
         document.Info.Description = "An Api for Web Api 200";
         document.Components ??= new OpenApiComponents();

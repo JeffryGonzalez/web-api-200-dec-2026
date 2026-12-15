@@ -1,5 +1,8 @@
-﻿using Marten;
+﻿using JasperFx;
+using Marten;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using System.Data;
 
 namespace Software.Api.Vendors;
 
@@ -52,24 +55,27 @@ public static class VendorEndpoints
 
     private static async Task<Results<Ok<VendorDetailsModel>, NotFound>> GetByIdAsync(
         Guid id,
-        IDocumentSession session)
+        IDocumentSession session,
+        HttpResponse response)
     {
         var saved = await session.Query<VendorEntity>()
             .Where(v => v.Id == id)
-            .Select(v => new VendorDetailsModel
-            {
-                Name = v.Name,
-                PointOfContact = v.PointOfContact,
-                Url = v.Url,
-                Id = v.Id
-            })
+           
             .SingleOrDefaultAsync();
 
-        return saved switch
+        if(saved is null)
         {
-            null => TypedResults.NotFound(), // 404
-            _ => TypedResults.Ok(saved) // 200 - with the data.
-        };
+            return TypedResults.NotFound();
+        }
+        response.Headers.ETag = ETagFor(saved);
+
+        return TypedResults.Ok(new VendorDetailsModel
+        {
+            Id = saved.Id,
+            Name = saved.Name,
+            PointOfContact = saved.PointOfContact,
+            Url = saved.Url
+        });
     }
 
     private static async Task<Ok<VendorSummary>> GetVendorsAsync(
@@ -99,19 +105,67 @@ public static class VendorEndpoints
         return TypedResults.Ok(response);
     }
 
+    // DELETE /vendors/{guid} -> "Fine"
+    // GET /vendors/{guid} -> 404
     private static async Task<NoContent> DeleteAsync(Guid id, IDocumentSession session)
     {
-        // only the person that created it can delete it - otherwise 403
+        // go find the vendor with that id.
+        // soft delete - don't always 
+        // PERIODT.
+
         return TypedResults.NoContent();
     }
 
-    private static async Task<NoContent> ReplacePointOfContactAsync(
+    private static async Task<Results<NoContent, NotFound<string>, StatusCodeHttpResult>> ReplacePointOfContactAsync(
         Guid id,
         IDocumentSession session,
-        VendorPointOfContact request)
+        [FromHeader(Name ="If-Match")] string? ifMatch,
+        VendorPointOfContact request,
+        HttpResponse response
+        )
     {
+
+        if(ifMatch is null)
+        {
+            return TypedResults.StatusCode(StatusCodes.Status428PreconditionRequired);
+        }
         // if the vendor does not exist, return 404
         //
+
+        if(!Guid.TryParse(ifMatch.Trim('"'), out var version))
+        {
+            return TypedResults.StatusCode(StatusCodes.Status428PreconditionRequired);
+        }
+
+
+        var vendor = await session.Query<VendorEntity>()
+            .Where(v => v.Id == id)
+
+
+            .SingleOrDefaultAsync();
+
+
+        if (vendor is null)
+        {
+            return TypedResults.NotFound("No Vendor with That Id");
+        }
+        vendor.Version = version;
+        vendor.PointOfContact = request;
+        session.Store(vendor);
+        try
+        {
+            await session.SaveChangesAsync();
+        }
+        catch (ConcurrencyException)
+        {
+
+            return TypedResults.StatusCode(StatusCodes.Status412PreconditionFailed);
+        }
+
+        response.Headers.ETag = ETagFor(vendor);
+
         return TypedResults.NoContent();
     }
+
+    private static string ETagFor(VendorEntity vendor) => $"\"{vendor.Version}\"";
 }

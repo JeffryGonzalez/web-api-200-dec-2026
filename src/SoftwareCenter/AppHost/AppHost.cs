@@ -8,6 +8,8 @@ var pgServer = builder.AddPostgres("postgres")
 
 var softwareDb = pgServer.AddDatabase("software");
 
+var otherSecretThing = builder.AddParameter("super-secret", true);
+
 // A mock OAuth2 server that pretends to be an identity provider. Great for development.
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:3.0.1")
     .WithHttpEndpoint(9069, 8080)
@@ -30,6 +32,8 @@ var softwareApi = builder.AddDotnetProject("software-api", "../Software.Api/Soft
     .WithReference(softwareDb)
     .WaitFor(softwareDb)
     .WaitFor(identity)
+    .WithEnvironment("MY_SECRET", otherSecretThing)
+
     // Becomes the configuration key Authentication:Schemes:Bearer:Authority in the API.
     .WithEnvironment("Authentication__Schemes__Bearer__Authority",
         () => identity.Resource.GetEndpoint("http").Url + "/software");
