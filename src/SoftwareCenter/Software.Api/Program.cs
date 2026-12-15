@@ -1,15 +1,33 @@
 using Marten;
+using Software.Api.Licenses;
 using Software.Api.OpenApi;
+using Software.Api.Staff;
 using Software.Api.Vendors;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    // don't write null
+    options.SerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow;
+    options.SerializerOptions.DictionaryKeyPolicy = JsonNamingPolicy.CamelCase;
+});
+
 builder.AddServiceDefaults(); // ServiceDefaults Extension
 builder.Services.AddSingleton<TimeProvider>(sp => TimeProvider.System);
 builder.Services.AddScoped<ILookupRequestingUsers, HttpContextRequestingUserLookup>();
 builder.Services.AddHttpContextAccessor();
-//builder.Services.AddProblemDetails();
+builder.Services.AddValidation(); // This is to enable the validation attributes for minimal APIs
+builder.Services.AddProblemDetails();
+
+builder.Services.Configure<RouteOptions>(options =>
+{
+    options.SetParameterPolicy<StaffNumberConstraint>("staff-number");
+});
 builder.Services.AddAuthentication().AddJwtBearer(options =>
 {
     // Keep the token's own claim names ("sub", "role"), instead of mapping them to long URIs.
@@ -43,6 +61,7 @@ builder.Services.AddOpenApi(config =>
 {
     config.AddDocumentTransformer<SoftwareApiDocumentTransformer>();
     config.AddOperationTransformer<AuthorizeOperationTransformer>();
+    config.AddSchemaTransformer<SoftwareVersionTransformer>();
 });
     
 
@@ -68,7 +87,8 @@ app.UseHttpsRedirection(); // If a request comes in using http, redirect them ba
 
 app.UseAuthentication(); // Determining identity
 app.UseAuthorization(); // Given an identity, who is allowed to do what?
-
+app.MapStaffEndpoints();
+app.MapLicenseEndpoints();
 app.MapControllers(); // Need to have the builder.Services.AddController() above, this uses reflection to create your routes.
 // GET /status = StatusController Then call GetTheStatus and return to the user-agent whatever that returns.
 app.Run(); // It is up and running, waiting for someone to call. 

@@ -1,0 +1,26 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@Software.Api_HostAddress = https://localhost:9000
+
+
+GET {{Software.Api_HostAddress}}/staff/alice
+
+
+###
+GET {{Software.Api_HostAddress}}/staff/S-1019
+
+
+###
+GET {{Software.Api_HostAddress}}/licenses
+
+
+###
+POST {{Software.Api_HostAddress}}/licenses
+Content-Type: application/json
+
+{
+  "product": "Rider",
+  "type": "PerSeat",
+  "version": "22.3.1",
+  "expires": "2027-01-01"
+}
+
