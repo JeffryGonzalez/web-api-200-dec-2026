@@ -4,7 +4,7 @@ POST https://localhost:7131/messages
 Content-Type: application/json
 
 {
-  "message": "Is This Thing On?"
+  "message": "Who all got this thing?"
 }
 
 
@@ -16,7 +16,7 @@ POST https://localhost:7131/math
 Content-Type: application/json
 
 {
- "numbers": [1, 2, 3, 4, 5, 6, 7, 18, 22, 4]
+ "numbers": [1, 2, 3, 4, 5, 6, 7, 8, 9]
 }
 
 
@@ -25,16 +25,16 @@ POST https://localhost:7131/users
 Content-Type: application/json
 
 {
- "name": "Brandon"
+ "name": "Tommy"
 }
 
 ###
 GET https://localhost:7204/users
 
 ###
-PUT https://localhost:7131/users/b5ccc334-2e25-4156-97d2-1c7a9698a582/name 
+PUT https://localhost:7131/users/fac116cc-4f42-4981-989b-c364ecec510f/name 
 Content-Type: application/json 
 
 {
-    "name": "Howard"
+    "name": "Name withheld for legal reasons"
 }

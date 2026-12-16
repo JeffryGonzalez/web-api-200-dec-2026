@@ -18,6 +18,10 @@ public static class Extensions
             endpoints.MapPost("/math", async (AddThem request, IMessageBus bus) =>
             {
                 // pub sub - probably not a good idea... but for completeness. 
+                // does not know WHY is going to process it, but needs someone else to do it
+                // and will WAIT here until it gets a response back.
+                // WHY?!?!? - *slightly* better than an http request
+                // var response = await client.GetAsync(././/);
                 var result = await bus.InvokeAsync<NumbersAdded>(request);
                 return Results.Ok(result);
             });
