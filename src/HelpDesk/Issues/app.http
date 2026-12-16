@@ -1,0 +1,19 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+GET https://localhost:7253/catalog
+
+
+
+### Filing an issue
+
+POST https://localhost:7253/catalog/de5c0000-0000-4000-8000-000000000002/reports
+Content-Type: application/json 
+Authorization: bearer 923892839283 (this is the who part)
+
+{
+  "description": "does not save stuff good"
+}
+
+
+###
+# { "id": "0193a1c4-…", "titleId": "0193a1b2-…", "reportedBy": "mary", "reportedAt": "2026-12-05T10:30:00Z",
+# "description": "It crashes when I save", "vip": true }

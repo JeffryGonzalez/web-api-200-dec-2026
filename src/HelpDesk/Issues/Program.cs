@@ -1,4 +1,6 @@
 using Issues;
+using Issues.Catalog;
+using Issues.Reports;
 using JasperFx;
 using JasperFx.CodeGeneration;
 using NATS.Client.JetStream.Models;
@@ -33,7 +35,9 @@ builder.UseWolverine(opts =>
         .UseJetStream("SOFTWARE-CENTER-TITLES", "help-desk-issues")
         .DeliverFrom(ConsumerConfigDeliverPolicy.All)
         .DefaultIncomingMessage<Title>();
+    // help-desk.issues.{id}	HELP-DESK-ISSUES
 
+    opts.PublishMessagesToNatsSubject<ReportForSoftwareCenter>(m => $"help-desk.issues.{m.Id}").UseJetStream("HELP-DESK-ISSUES");
     opts.Policies.AutoApplyTransactions();
     opts.Policies.UseDurableInboxOnAllListeners();
 });
@@ -47,5 +51,16 @@ builder.Services.AddPolecat(opts =>
 
 var app = builder.Build();
 app.MapDefaultEndpoints();
-
+app.MapCatalogEndpoints();
+app.MapReportEndpoints();
 return await app.RunJasperFxCommands(args);
+
+public record ReportForSoftwareCenter
+{
+    public Guid Id { get; set; }
+    public Guid TitleId { get; set; }
+    public DateTimeOffset ReportedAt { get; set; }
+    public string ReportedBy { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public bool IsVip { get; set; } = false;
+}
