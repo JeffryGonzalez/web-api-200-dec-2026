@@ -35,9 +35,8 @@ Content-Type: application/json
   "name": "Redis",
   "url": "https://redis.org",
   "pointOfContact": {
-    "name": "Stacey",
-    "email": "stacey@example.com",
-    "phone": "555-1212"
+    "name": "Jenny",
+    "email": "867-5309"
   }
 }
 

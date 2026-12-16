@@ -38,7 +38,7 @@ public static class LicenseEndpoints
 
         licenses.MapGet("", GetLicense);
         licenses.MapPost("", AddLicense);
-
+        
         return app;
     }
 

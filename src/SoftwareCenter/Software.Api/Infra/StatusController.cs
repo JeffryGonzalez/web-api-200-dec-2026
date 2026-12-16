@@ -7,6 +7,7 @@ public class StatusController : ControllerBase
 
     // GET /status
     [HttpGet("/status")]
+    
     public async Task<ActionResult> GetTheStatus()
     {
         var response = new StatusResponseMessage
